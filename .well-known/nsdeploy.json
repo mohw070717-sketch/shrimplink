@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "shrimplink",
+        "shrimplink_assistant"
+      ],
+      "front_man": "shrimplink_assistant",
+      "network": "shrimplink",
+      "url": "shrimplink"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
