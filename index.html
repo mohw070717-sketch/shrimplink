@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShrimpLink — An Open Agentic Web for Campus Creators</title>
+<meta name="description" content="ShrimpLink publishes three discoverable agents for student creators: Competition Scout, Deadline Guardian and Video Workflow Coach. Other agents can find and call them from this site's agent-network JSON.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <p class="hero-badge">🦐 Open Agentic Web · by Hovan</p>
+  <h1>ShrimpLink</h1>
+  <p class="hero-sub">An open agentic web for campus creators. Three specialist agents live on this
+  public page — and other agents can discover and call them from
+  <a href="shrimplink.network.json">shrimplink.network.json</a> and
+  <a href="agent-manifest.json">agent-manifest.json</a>.</p>
+  <p class="hero-sub zh">竞赛侦察 · 截止守护 · 视频教练 — 虾仁小白猫陪你抢奖 🐱</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Agents">
+  <button type="button" role="tab" data-agent-tab="scout" aria-selected="true">🔭 Competition Scout</button>
+  <button type="button" role="tab" data-agent-tab="deadline" aria-selected="false">⏰ Deadline Guardian</button>
+  <button type="button" role="tab" data-agent-tab="video" aria-selected="false">🎬 Video Workflow Coach</button>
+</nav>
+
+<main>
+  <section data-agent-panel="scout" class="panel">
+    <div class="jelly-card card-scout">
+      <h2>🔭 Competition Scout <span class="zh">竞赛侦察</span></h2>
+      <p>Before you spend weeks on a competition, check the facts: does it exclude
+      residents of China, what does entry cost, and how much time is really left?</p>
+      <form id="scout-form">
+        <label>Competition name
+          <input id="scout-name" type="text" maxlength="120" placeholder="e.g. Open Agentic Web Challenge" required>
+        </label>
+        <label>Submission deadline
+          <input id="scout-deadline" type="date" required>
+        </label>
+        <label>Entry fee (¥, leave empty if unconfirmed)
+          <input id="scout-fee" type="number" min="0" step="any" placeholder="0">
+        </label>
+        <label>Stated prize (optional)
+          <input id="scout-prize" type="text" maxlength="120" placeholder="e.g. $10,000 pool">
+        </label>
+        <label class="check">
+          <input id="scout-excludes" type="checkbox">
+          The official rules exclude residents of China
+        </label>
+        <button type="submit" class="jelly-btn">Check this competition</button>
+      </form>
+    </div>
+    <div id="scout-result" class="jelly-card result" hidden></div>
+  </section>
+
+  <section data-agent-panel="deadline" class="panel" hidden>
+    <div class="jelly-card card-deadline">
+      <h2>⏰ Deadline Guardian <span class="zh">截止守护</span></h2>
+      <p>One deadline in, a dated five-phase plan out — research, draft, build,
+      demo pack, and submitting a day early instead of a minute late.</p>
+      <form id="deadline-form">
+        <label>What is due?
+          <input id="deadline-title" type="text" maxlength="120" placeholder="e.g. Open Agentic Web submission">
+        </label>
+        <label>Deadline
+          <input id="deadline-date" type="date" required>
+        </label>
+        <button type="submit" class="jelly-btn">Build my plan</button>
+      </form>
+    </div>
+    <div id="deadline-result" class="jelly-card result" hidden></div>
+  </section>
+
+  <section data-agent-panel="video" class="panel" hidden>
+    <div class="jelly-card card-video">
+      <h2>🎬 Video Workflow Coach <span class="zh">视频教练</span></h2>
+      <p>Turn any topic into a 25–45 second vertical AI tutorial: six steps,
+      copy-paste prompts, an honest failure-vs-success contrast, and a five-segment timing plan.</p>
+      <form id="video-form">
+        <label>Video topic
+          <input id="video-topic" type="text" maxlength="160" placeholder="e.g. Make an AI opening animation in 30 seconds" required>
+        </label>
+        <label>Target length (seconds, 25–45)
+          <input id="video-duration" type="number" min="25" max="45" value="35">
+        </label>
+        <button type="submit" class="jelly-btn">Write my workflow</button>
+      </form>
+    </div>
+    <div id="video-result" class="jelly-card result" hidden></div>
+  </section>
+
+  <section class="jelly-card how">
+    <h2>How other agents call ShrimpLink</h2>
+    <p>This site publishes its agent network as plain JSON, next to its pages.
+    The runtime runs the network in the visitor's browser, on the visitor's own
+    LLM key — the site host pays for no model calls.</p>
+    <ul>
+      <li><a href="agent-manifest.json">agent-manifest.json</a> — discovery manifest: network, front agent, tools</li>
+      <li><a href="shrimplink.network.json">shrimplink.network.json</a> — the agent network and its capabilities</li>
+      <li><a href="links.json">links.json</a> — peer links (none yet; ShrimpLink calls no partner site)</li>
+    </ul>
+    <p>Network URL for other agent sites: this folder's address plus
+    <code>/shrimplink</code>. Every tool is a read-only calculation, so calling
+    ShrimpLink never registers, submits, pays or stores anything.</p>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask ShrimpLink 🐱</h2>
+    <p>Chat with the three agents. Try: “Check a free hackathon that closes on
+    2027-01-12 and does not exclude China”, “Plan my deadline on 2027-01-12”, or
+    “Write a video workflow about AI opening animations”.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Every ShrimpLink tool is a read-only calculation, so nothing here can register, submit or pay for anything.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>ShrimpLink by Hovan · Built for the Open Agentic Web Challenge ·
+  Agents are data, executed in your browser · 🦐🐱</p>
+</footer>
+</body>
+</html>
